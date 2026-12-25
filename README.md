@@ -2,6 +2,8 @@
 
 **Live site:** [https://praveen7512.github.io/llm-inference-engineering-roadmap/](https://praveen7512.github.io/llm-inference-engineering-roadmap/)
 
+**KV Cache checklist:** [Videos & Reading Checklist](#kv-cache--videos--reading-checklist)
+
 End-to-end 6-stage, 12-week weekend roadmap. Har weekend 3 timed blocks: **30 min Read**, **40 min Hands-on Lab**, **25 min 5-line Summary + Bottleneck Note**.
 
 Android engineer + DL foundation ke liye banaya gaya hai. Compute sasta rakho: **Mac CPU + free Google Colab T4** Stages 1–5 ke liye. RunPod/Lambda sirf Stage 6 mein optional.
@@ -63,6 +65,35 @@ Prefill compute-bound hota hai. Decode memory-bound hota hai. TTFT prefill se, T
 - [ ] **Block 1 · 30 min · Read:** [vLLM PagedAttention blog](https://vllm.ai/blog/2023-06-20-vllm), [PagedAttention paper](https://arxiv.org/abs/2309.06180), [FlashAttention paper](https://arxiv.org/abs/2205.14135) ka intro.
 - [ ] **Block 2 · 40 min · Lab:** CPU pe socho/likho: contiguous KV allocation mein fragmentation vs fixed-size blocks. FlashAttention ka point: HBM trips kam, SRAM tiling.
 - [ ] **Block 3 · 25 min · Summary:** 5 lines. Bottleneck: KV memory waste vs attention IO.
+
+> KV cache ke videos + reading links: [KV Cache — Videos & Reading Checklist](#kv-cache--videos--reading-checklist)
+
+## KV Cache — Videos & Reading Checklist
+
+KV cache ke saare videos, blog, book chapter aur papers ek jagah, study order mein. Live site pe bhi yahi checklist hai: [KV Cache Checklist](https://praveen7512.github.io/llm-inference-engineering-roadmap/#kv-cache).
+
+### Step 1 — Visual Intuition (Videos)
+
+- [ ] **Video:** [Vizuara — Key Value Cache from Scratch (59 min)](https://www.youtube.com/watch?v=IDwTiS4_bKo)
+- [ ] **Video:** [The KV Cache: Why LLMs Store Keys and Values — Lecture 11 (35 min)](https://www.youtube.com/watch?v=-rQT4AaZXKI)
+
+### Step 2 — Hands-On Code (Blog)
+
+- [ ] **Blog:** [KV Cache from scratch in nanoVLM (Hugging Face Blog)](https://huggingface.co/blog/kv-cache)
+
+### Step 3 — Production Serving & Prefix Caching (Book Chapter)
+
+- [ ] **Book:** [Inference Engineering Ch 5.3 — Caching (Philip Kiely, Baseten)](https://www.baseten.co/inference-engineering/book/05-techniques/5.3-caching.md)
+
+### Step 4 — Deep-Dive Papers
+
+- [ ] **Paper:** [vLLM PagedAttention Paper (arXiv:2309.06180)](https://arxiv.org/abs/2309.06180)
+- [ ] **Paper:** [Noam Shazeer — Fast Transformer Decoding (arXiv:1911.02150)](https://arxiv.org/abs/1911.02150)
+
+### Step 5 — Interview & 2026 Latest Updates (Bonus Videos)
+
+- [ ] **Video:** [The LLM Interview Series #1: What exactly is the KV Cache? (48 min)](https://www.youtube.com/watch?v=CxRGWfcGVbs)
+- [ ] **Video:** [What's New in Inference Engineering — Philip Kiely (19 min)](https://www.youtube.com/watch?v=75ckHC2LU_0)
 
 ### Stage 3 — Quantization (Week 5–6)
 

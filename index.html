@@ -246,6 +246,79 @@
     .banner span { color: var(--gold); }
     .hidden { display: none; }
     footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; text-align: center; }
+
+    /* KV Cache checklist */
+    .jump-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .jump-nav a, .jump {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #1a160c;
+    }
+    .jump-nav a:hover, .jump:hover { background: var(--gold); color: #1a1406; }
+    .stage .jump { margin-top: 12px; }
+    .kv { scroll-margin-top: 90px; }
+    .kv-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .kv-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .kv-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .kv-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .kv-step { margin-top: 14px; }
+    .kv-step h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #f4efe4;
+      font-family: Palatino, Georgia, serif;
+      font-weight: 500;
+    }
+    .kv-step h3 span { color: var(--gold); font-weight: 700; }
+    label.kv-item {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    label.kv-item:hover { background: #1b222c; border-color: var(--line); }
+    label.kv-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--gold); }
+    label.kv-item.done .kv-title { color: #8b949e; text-decoration: line-through; }
+    .kv-title { display: block; overflow-wrap: anywhere; }
+    .kv-url { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tag.t-video { background: var(--red); }
+    .tag.t-blog { background: var(--green); }
+    .tag.t-book { background: var(--gold); }
+    .tag.t-paper { background: var(--cyan); }
+    @media (max-width: 800px) {
+      .kv { scroll-margin-top: 140px; }
+    }
     @media (max-width: 800px) {
       .method, .math, .res { grid-template-columns: 1fr; }
       .top-inner { flex-direction: column; align-items: stretch; }
@@ -258,6 +331,9 @@
   <header class="top">
     <div class="wrap top-inner">
       <div class="brand">LLM <em>Inference</em> Roadmap</div>
+      <nav class="jump-nav" aria-label="Quick links">
+        <a href="#kv-cache">KV Cache Checklist</a>
+      </nav>
       <div class="progress-box">
         <div class="progress-label"><span>Weekend blocks</span><span id="progressText">0 / 36 done</span></div>
         <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
@@ -332,6 +408,7 @@
         <div class="meta">STAGE 2 · WEEK 3–4</div>
         <h3>KV Cache &amp; Attention</h3>
         <p>MHA vs GQA memory, PagedAttention, prefix cache, FlashAttention tiling.</p>
+        <a class="jump" href="#kv-cache">KV Cache — Videos &amp; Reading Checklist ↓</a>
         <div class="week">
           <h4>Week 3 — MHA vs MQA vs GQA vs MLA</h4>
           <label class="block"><input type="checkbox" data-id="w3b1" /><span class="txt"><span class="tag">30 MIN READ</span>KV heads kam karne se cache kaise chhota hota hai. Chaaron variants ka farq.</span></label>
@@ -419,6 +496,42 @@
       </section>
     </div>
 
+    <h2 class="kv" id="kv-cache">KV Cache — Videos &amp; Reading Checklist</h2>
+    <div class="kv-card">
+      <div class="kv-head">
+        <p>Order mein follow karo: pehle videos se intuition, phir code, phir book, phir papers. Checkboxes is browser mein save hote hain.</p>
+        <span class="kv-count" id="kvCount">0 / 8 done</span>
+      </div>
+
+      <div class="kv-step">
+        <h3><span>Step 1</span> — Visual Intuition (Videos)</h3>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv1" /><span><span class="kv-title"><span class="tag t-video">VIDEO</span><a href="https://www.youtube.com/watch?v=IDwTiS4_bKo" target="_blank" rel="noopener">Vizuara — Key Value Cache from Scratch (59 min)</a></span><span class="kv-url">youtube.com/watch?v=IDwTiS4_bKo</span></span></label>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv2" /><span><span class="kv-title"><span class="tag t-video">VIDEO</span><a href="https://www.youtube.com/watch?v=-rQT4AaZXKI" target="_blank" rel="noopener">The KV Cache: Why LLMs Store Keys and Values — Lecture 11 (35 min)</a></span><span class="kv-url">youtube.com/watch?v=-rQT4AaZXKI</span></span></label>
+      </div>
+
+      <div class="kv-step">
+        <h3><span>Step 2</span> — Hands-On Code (Blog)</h3>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv3" /><span><span class="kv-title"><span class="tag t-blog">BLOG</span><a href="https://huggingface.co/blog/kv-cache" target="_blank" rel="noopener">KV Cache from scratch in nanoVLM (Hugging Face Blog)</a></span><span class="kv-url">huggingface.co/blog/kv-cache</span></span></label>
+      </div>
+
+      <div class="kv-step">
+        <h3><span>Step 3</span> — Production Serving &amp; Prefix Caching (Book Chapter)</h3>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv4" /><span><span class="kv-title"><span class="tag t-book">BOOK</span><a href="https://www.baseten.co/inference-engineering/book/05-techniques/5.3-caching.md" target="_blank" rel="noopener">Inference Engineering Ch 5.3 — Caching (Philip Kiely, Baseten)</a></span><span class="kv-url">baseten.co/inference-engineering/book/05-techniques/5.3-caching.md</span></span></label>
+      </div>
+
+      <div class="kv-step">
+        <h3><span>Step 4</span> — Deep-Dive Papers</h3>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv5" /><span><span class="kv-title"><span class="tag t-paper">PAPER</span><a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">vLLM PagedAttention Paper (arXiv:2309.06180)</a></span><span class="kv-url">arxiv.org/abs/2309.06180</span></span></label>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv6" /><span><span class="kv-title"><span class="tag t-paper">PAPER</span><a href="https://arxiv.org/abs/1911.02150" target="_blank" rel="noopener">Noam Shazeer — Fast Transformer Decoding (arXiv:1911.02150)</a></span><span class="kv-url">arxiv.org/abs/1911.02150</span></span></label>
+      </div>
+
+      <div class="kv-step">
+        <h3><span>Step 5</span> — Interview &amp; 2026 Latest Updates (Bonus Videos)</h3>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv7" /><span><span class="kv-title"><span class="tag t-video">VIDEO</span><a href="https://www.youtube.com/watch?v=CxRGWfcGVbs" target="_blank" rel="noopener">The LLM Interview Series #1: What exactly is the KV Cache? (48 min)</a></span><span class="kv-url">youtube.com/watch?v=CxRGWfcGVbs</span></span></label>
+          <label class="kv-item"><input type="checkbox" data-kv-id="kv8" /><span><span class="kv-title"><span class="tag t-video">VIDEO</span><a href="https://www.youtube.com/watch?v=75ckHC2LU_0" target="_blank" rel="noopener">What's New in Inference Engineering — Philip Kiely (19 min)</a></span><span class="kv-url">youtube.com/watch?v=75ckHC2LU_0</span></span></label>
+      </div>
+    </div>
+
     <h2>Quick Math Cheatsheet</h2>
     <div class="math">
       <article>
@@ -504,6 +617,30 @@ TPOT ≈ decode time per next token</div>
         });
       });
     });
+
+    // KV Cache checklist: separate localStorage key so weekend-block progress stays 36.
+    const KV_KEY = "llm-inference-kv-checklist";
+    const kvBoxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-kv-id]'));
+    function kvLoad() {
+      try { return JSON.parse(localStorage.getItem(KV_KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function kvRefresh() {
+      const done = kvBoxes.filter((b) => b.checked).length;
+      document.getElementById("kvCount").textContent = done + " / " + kvBoxes.length + " done";
+      kvBoxes.forEach((b) => b.closest("label").classList.toggle("done", b.checked));
+    }
+    const kvState = kvLoad();
+    kvBoxes.forEach((b) => {
+      b.checked = Boolean(kvState[b.dataset.kvId]);
+      b.addEventListener("change", () => {
+        const next = kvLoad();
+        next[b.dataset.kvId] = b.checked;
+        localStorage.setItem(KV_KEY, JSON.stringify(next));
+        kvRefresh();
+      });
+    });
+    kvRefresh();
   </script>
 </body>
 </html>
