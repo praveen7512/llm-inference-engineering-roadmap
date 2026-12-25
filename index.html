@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Inference Engineering Roadmap</title>
+  <meta name="description" content="End-to-end 6-stage weekend roadmap for LLM Inference Engineering." />
+  <style>
+    :root {
+      --bg: #0e1116;
+      --card: #161b22;
+      --line: #2a3340;
+      --text: #ece7dc;
+      --muted: #9aa3ad;
+      --gold: #f5c451;
+      --red: #fc6255;
+      --green: #7ddea8;
+      --cyan: #58c4dd;
+      --purple: #c084fc;
+      --orange: #f97316;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: #93c5fd; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 17, 22, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .brand em { color: var(--gold); font-style: italic; }
+    .progress-box { flex: 1; max-width: 420px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bar {
+      height: 10px;
+      background: #222a35;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5c451, #7ddea8);
+      transition: width 0.2s ease;
+    }
+    .hero { padding: 36px 0 8px; }
+    h1 {
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    h1 em { color: var(--gold); font-style: italic; }
+    .sub { text-align: center; color: var(--muted); margin: 0 auto 18px; max-width: 720px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: #d5dbe3;
+    }
+    h2 {
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 500;
+      font-size: 30px;
+      margin: 36px 0 12px;
+    }
+    .visuals {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    figure {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    figcaption { color: var(--muted); font-size: 13px; padding: 8px 4px 2px; }
+    .method {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .method article, .math article, .stage, .res a {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .method article { padding: 16px; }
+    .method strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .start {
+      margin-top: 16px;
+      background: #1a160c;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .start code, pre, .formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre {
+      background: #0b0e13;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      color: #e6edf3;
+      font-size: 13px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+    .tabs button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tabs button[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: #1a1406;
+      background: var(--gold);
+      font-weight: 700;
+    }
+    .stage { padding: 16px; margin-bottom: 14px; border-top: 4px solid var(--gold); }
+    .stage[data-stage="1"] { border-top-color: var(--red); }
+    .stage[data-stage="2"] { border-top-color: var(--gold); }
+    .stage[data-stage="3"] { border-top-color: var(--green); }
+    .stage[data-stage="4"] { border-top-color: var(--cyan); }
+    .stage[data-stage="5"] { border-top-color: var(--purple); }
+    .stage[data-stage="6"] { border-top-color: var(--orange); }
+    .stage h3 { margin: 0 0 4px; font-size: 22px; font-family: Palatino, Georgia, serif; font-weight: 500; }
+    .meta { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+    .week { margin-top: 14px; }
+    .week h4 { margin: 0 0 8px; font-size: 16px; color: #f4efe4; }
+    label.block {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    label.block:hover { background: #1b222c; border-color: var(--line); }
+    label.block input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--gold); }
+    label.block.done .txt { color: #8b949e; text-decoration: line-through; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0e1116;
+      background: #d6dde6;
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin-right: 6px;
+    }
+    .math {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .math article { padding: 16px; }
+    .math h3 { margin: 0 0 8px; font-size: 18px; color: var(--green); }
+    .formula {
+      background: #0b0e13;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .res {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .res a {
+      display: block;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: #dbeafe;
+    }
+    .res a:hover { border-color: var(--gold); }
+    .res small { display: block; color: var(--muted); margin-top: 2px; }
+    .banner {
+      margin: 28px 0 40px;
+      background: #1a160c;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .banner span { color: var(--gold); }
+    .hidden { display: none; }
+    footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; text-align: center; }
+    @media (max-width: 800px) {
+      .method, .math, .res { grid-template-columns: 1fr; }
+      .top-inner { flex-direction: column; align-items: stretch; }
+      .brand { white-space: normal; }
+      .progress-box { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">LLM <em>Inference</em> Roadmap</div>
+      <div class="progress-box">
+        <div class="progress-label"><span>Weekend blocks</span><span id="progressText">0 / 36 done</span></div>
+        <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>LLM <em>Inference Engineering</em></h1>
+      <p class="sub">6 stages, 12 weekends. Har weekend 3 timed blocks: 30 min read, 40 min lab, 25 min summary. Mac CPU + free Colab T4. Progress browser mein save hota hai.</p>
+      <div class="pills">
+        <span class="pill">Fri–Sun · 25–45 min</span>
+        <span class="pill">36 checkboxes</span>
+        <span class="pill">Stage 6 GPU optional</span>
+      </div>
+    </section>
+
+    <section class="visuals" aria-label="Visual diagrams">
+      <figure>
+        <img src="assets/llm_inference_engineering_roadmap.png" alt="6-stage LLM inference engineering weekend roadmap" />
+        <figcaption>6-stage weekend plan</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/inference_physics_visual.png" alt="Inference physics: prefill compute-bound versus decode memory-bound" />
+        <figcaption>Inference physics: prefill vs decode</figcaption>
+      </figure>
+    </section>
+
+    <h2>Study method</h2>
+    <div class="method">
+      <article><strong>Block 1 · 30 min</strong>Ek concept padho. Rough notes.</article>
+      <article><strong>Block 2 · 40 min</strong>Chhota hands-on lab ya benchmark.</article>
+      <article><strong>Block 3 · 25 min</strong>5-line summary + bottleneck note.</article>
+    </div>
+    <div class="start">
+      <strong>Aaj ka pehla block:</strong> ye script chalao, phir Kipply ka prefill vs decode section padho.
+      <pre>python3 labs/stage1_kv_cache_calc.py</pre>
+    </div>
+
+    <h2>Roadmap</h2>
+    <div class="tabs" role="tablist" aria-label="Stage filter">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="1" aria-pressed="false">Stage 1</button>
+      <button type="button" data-filter="2" aria-pressed="false">Stage 2</button>
+      <button type="button" data-filter="3" aria-pressed="false">Stage 3</button>
+      <button type="button" data-filter="4" aria-pressed="false">Stage 4</button>
+      <button type="button" data-filter="5" aria-pressed="false">Stage 5</button>
+      <button type="button" data-filter="6" aria-pressed="false">Stage 6</button>
+    </div>
+
+    <div id="stages">
+      <section class="stage" data-stage="1">
+        <div class="meta">STAGE 1 · WEEK 1–2</div>
+        <h3>Inference Physics &amp; Math</h3>
+        <p>Prefill compute-bound. Decode memory-bound. TTFT prefill se, TPOT decode se.</p>
+        <div class="week">
+          <h4>Week 1 — Prefill vs Decode</h4>
+          <label class="block"><input type="checkbox" data-id="w1b1" /><span class="txt"><span class="tag">30 MIN READ</span><a href="https://kipp.ly/transformer-inference-arithmetic/">Kipply blog</a> se prefill vs decode. Note karo kaunsa phase compute-bound hai.</span></label>
+          <label class="block"><input type="checkbox" data-id="w1b2" /><span class="txt"><span class="tag">40 MIN LAB</span><code>python3 labs/stage1_kv_cache_calc.py</code> chalao. Weights fixed, KV cache seq aur batch ke saath badhta hai.</span></label>
+          <label class="block"><input type="checkbox" data-id="w1b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: decode mein GPU math memory ka wait kyun karta hai.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 2 — Metrics, KV formula, Roofline</h4>
+          <label class="block"><input type="checkbox" data-id="w2b1" /><span class="txt"><span class="tag">30 MIN READ</span>TTFT, TPOT, throughput. <a href="https://modal.com/gpu-glossary/perf/roofline-model">Modal Roofline</a> aur <a href="https://www.baseten.co/inference-engineering/book/">Baseten book</a> ke early chapters.</span></label>
+          <label class="block"><input type="checkbox" data-id="w2b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Calculator se table: batch 1 vs 8, seq 512 vs 8192. Decode intensity batch=1 pe estimate karo.</span></label>
+          <label class="block"><input type="checkbox" data-id="w2b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: intensity kam ho to memory roof pehle hit hoti hai.</span></label>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="2">
+        <div class="meta">STAGE 2 · WEEK 3–4</div>
+        <h3>KV Cache &amp; Attention</h3>
+        <p>MHA vs GQA memory, PagedAttention, prefix cache, FlashAttention tiling.</p>
+        <div class="week">
+          <h4>Week 3 — MHA vs MQA vs GQA vs MLA</h4>
+          <label class="block"><input type="checkbox" data-id="w3b1" /><span class="txt"><span class="tag">30 MIN READ</span>KV heads kam karne se cache kaise chhota hota hai. Chaaron variants ka farq.</span></label>
+          <label class="block"><input type="checkbox" data-id="w3b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Script ka MHA vs GQA section. Same shape pe GQA cache 4x chhota hai (32 vs 8 KV heads).</span></label>
+          <label class="block"><input type="checkbox" data-id="w3b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: long context pe KV cache memory kha sakta hai.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 4 — PagedAttention, prefix cache, FlashAttention</h4>
+          <label class="block"><input type="checkbox" data-id="w4b1" /><span class="txt"><span class="tag">30 MIN READ</span><a href="https://vllm.ai/blog/2023-06-20-vllm">vLLM blog</a>, <a href="https://arxiv.org/abs/2309.06180">PagedAttention paper</a>, <a href="https://arxiv.org/abs/2205.14135">FlashAttention paper</a> ka intro.</span></label>
+          <label class="block"><input type="checkbox" data-id="w4b2" /><span class="txt"><span class="tag">40 MIN LAB</span>CPU pe: contiguous KV allocation ki fragmentation vs fixed-size blocks. FlashAttention = kam HBM trips, SRAM tiling.</span></label>
+          <label class="block"><input type="checkbox" data-id="w4b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: KV memory waste vs attention IO.</span></label>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="3">
+        <div class="meta">STAGE 3 · WEEK 5–6</div>
+        <h3>Quantization</h3>
+        <p>FP16/BF16 se FP8, INT8, INT4. Weight vs KV cache quantization.</p>
+        <div class="week">
+          <h4>Week 5 — Number formats</h4>
+          <label class="block"><input type="checkbox" data-id="w5b1" /><span class="txt"><span class="tag">30 MIN READ</span><a href="https://www.machinelearningatscale.com/llm-inference-at-scale/inference-memory-optimizations/">ML@Scale memory optimizations</a>.</span></label>
+          <label class="block"><input type="checkbox" data-id="w5b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Calculator ke FP16 vs FP8 columns compare karo. 2 bytes se 1 byte, memory half.</span></label>
+          <label class="block"><input type="checkbox" data-id="w5b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: decode memory-bound hai, chhote weights decode tez karte hain.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 6 — AWQ, GPTQ, SmoothQuant, GGUF</h4>
+          <label class="block"><input type="checkbox" data-id="w6b1" /><span class="txt"><span class="tag">30 MIN READ</span>Outliers problem. AWQ vs GPTQ vs SmoothQuant, ek line mein farq.</span></label>
+          <label class="block"><input type="checkbox" data-id="w6b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Mac CPU pe llama.cpp + chhota GGUF. Tokens/sec note karo. Pehle 1B class model.</span></label>
+          <label class="block"><input type="checkbox" data-id="w6b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: quality drop vs speed gain.</span></label>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="4">
+        <div class="meta">STAGE 4 · WEEK 7–8</div>
+        <h3>Serving Engines &amp; Batching</h3>
+        <p>Static vs continuous batching, chunked prefill, vLLM / SGLang, load test.</p>
+        <div class="week">
+          <h4>Week 7 — Batching</h4>
+          <label class="block"><input type="checkbox" data-id="w7b1" /><span class="txt"><span class="tag">30 MIN READ</span>Static vs continuous (iteration-level) batching. Chunked prefill.</span></label>
+          <label class="block"><input type="checkbox" data-id="w7b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Python queue simulate karo: static batch wait karta hai, continuous batch finished slot mein nayi request daalta hai.</span></label>
+          <label class="block"><input type="checkbox" data-id="w7b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: static batching mein GPU idle slots.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 8 — Engines aur load test</h4>
+          <label class="block"><input type="checkbox" data-id="w8b1" /><span class="txt"><span class="tag">30 MIN READ</span>vLLM, SGLang (RadixAttention), TensorRT-LLM. Concurrency vs latency.</span></label>
+          <label class="block"><input type="checkbox" data-id="w8b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Free Colab T4, chhota 0.5B–1B model. TTFT aur tokens/sec measure karo. vLLM tight ho to transformers fallback.</span></label>
+          <label class="block"><input type="checkbox" data-id="w8b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: concurrency badhne pe latency kahan toot-ti hai.</span></label>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="5">
+        <div class="meta">STAGE 5 · WEEK 9–10</div>
+        <h3>Faster Decoding &amp; GPU Kernels</h3>
+        <p>Speculative decoding, SM/warp/Tensor Core, Triton basics, profiling.</p>
+        <div class="week">
+          <h4>Week 9 — Speculative decoding</h4>
+          <label class="block"><input type="checkbox" data-id="w9b1" /><span class="txt"><span class="tag">30 MIN READ</span>Draft model propose karta hai, target model verify karta hai. Acceptance sahi ho to lossless.</span></label>
+          <label class="block"><input type="checkbox" data-id="w9b2" /><span class="txt"><span class="tag">40 MIN LAB</span>CPU toy loop: draft 4 tokens, verify kitne accept hue. Acceptance rate vs speedup.</span></label>
+          <label class="block"><input type="checkbox" data-id="w9b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: draft galat ho to verify kaam waste.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 10 — GPU basics aur profiling</h4>
+          <label class="block"><input type="checkbox" data-id="w10b1" /><span class="txt"><span class="tag">30 MIN READ</span><a href="https://modal.com/gpu-glossary/device-software/cuda-programming-model">CUDA programming model</a> aur <a href="https://modal.com/gpu-glossary/device-hardware/tensor-core">Tensor Core</a>. SM, warp, HBM, SRAM.</span></label>
+          <label class="block"><input type="checkbox" data-id="w10b2" /><span class="txt"><span class="tag">40 MIN LAB</span><a href="https://github.com/TensorTonic/llm-optimization-handbook">TensorTonic handbook</a> se ek chhota problem. Colab T4 pe torch.profiler.</span></label>
+          <label class="block"><input type="checkbox" data-id="w10b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: kernel memory-bound hai ya compute-bound.</span></label>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="6">
+        <div class="meta">STAGE 6 · WEEK 11–12</div>
+        <h3>Scale &amp; Production Serving</h3>
+        <p>TP vs PP, disaggregated prefill/decode, KV-aware routing, cost-per-token. Optional GPU: chhota inference GPU roughly $0.40–$1.50/hour, A100 class roughly $1.50–$3/hour. Price pehle check karo.</p>
+        <div class="week">
+          <h4>Week 11 — Parallelism aur disaggregation</h4>
+          <label class="block"><input type="checkbox" data-id="w11b1" /><span class="txt"><span class="tag">30 MIN READ</span>Tensor vs Pipeline Parallelism. Disaggregated prefill/decode. KV-aware routing.</span></label>
+          <label class="block"><input type="checkbox" data-id="w11b2" /><span class="txt"><span class="tag">40 MIN LAB</span>Ek request ka path draw karo: prefill worker, decode worker, KV transfer. Cost-per-token formula likho.</span></label>
+          <label class="block"><input type="checkbox" data-id="w11b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>5 lines. Bottleneck: multi-GPU communication, ya prefill/decode imbalance.</span></label>
+        </div>
+        <div class="week">
+          <h4>Week 12 — Capstone</h4>
+          <label class="block"><input type="checkbox" data-id="w12b1" /><span class="txt"><span class="tag">30 MIN READ</span><a href="https://github.com/RitOnchain/llm-inference-engineering">RitOnchain curriculum</a> aur <a href="https://fanout.sh/blog/llm-inference-engineer-roadmap">Fanout roadmap</a> se gaps check.</span></label>
+          <label class="block"><input type="checkbox" data-id="w12b2" /><span class="txt"><span class="tag">40 MIN LAB</span>7B/8B serve + benchmark, ya T4 pe chhota model. Record: TTFT, TPOT, throughput, memory.</span></label>
+          <label class="block"><input type="checkbox" data-id="w12b3" /><span class="txt"><span class="tag">25 MIN SUMMARY</span>12 weeks ka bottleneck note. Agle experiment ka ek next step.</span></label>
+        </div>
+      </section>
+    </div>
+
+    <h2>Quick Math Cheatsheet</h2>
+    <div class="math">
+      <article>
+        <h3>KV cache memory</h3>
+        <div class="formula">KV bytes = 2 * layers * kv_heads * head_dim * seq_len * batch * bytes_per_value</div>
+        <p>Leading 2 = K and V. GQA mein kv_heads kam. FP16 = 2 bytes, FP8 = 1 byte.</p>
+      </article>
+      <article>
+        <h3>Arithmetic intensity</h3>
+        <div class="formula">intensity = FLOPs / bytes moved</div>
+        <p>Decode batch=1, FP16 ≈ 1 FLOP/byte. FP8 ≈ 2 FLOP/byte. Batch badhne se intensity badhti hai.</p>
+      </article>
+      <article>
+        <h3>TTFT vs TPOT</h3>
+        <div class="formula">TTFT ≈ prefill time
+TPOT ≈ decode time per next token</div>
+        <p>TTFT pehla token. TPOT har agla token. Throughput batch ke saath badh sakta hai, latency ke cost pe.</p>
+      </article>
+      <article>
+        <h3>Roofline rule</h3>
+        <div class="formula">attainable = min(peak FLOPs/s, intensity * bandwidth)</div>
+        <p>Intensity ridge se kam = memory-bound. Zyada = compute-bound. Decode aksar memory-bound, prefill aksar compute-bound.</p>
+      </article>
+    </div>
+
+    <h2>Verified sources</h2>
+    <div class="res">
+      <a href="https://www.baseten.co/inference-engineering/book/">Inference Engineering by Philip Kiely<small>Baseten Books</small></a>
+      <a href="https://kipp.ly/transformer-inference-arithmetic/">Transformer Inference Arithmetic<small>Kipply</small></a>
+      <a href="https://vllm.ai/blog/2023-06-20-vllm">vLLM PagedAttention Blog<small>vLLM</small></a>
+      <a href="https://arxiv.org/abs/2309.06180">PagedAttention Paper<small>arXiv:2309.06180</small></a>
+      <a href="https://arxiv.org/abs/2205.14135">FlashAttention Paper<small>arXiv:2205.14135</small></a>
+      <a href="https://www.machinelearningatscale.com/llm-inference-at-scale/inference-memory-optimizations/">Inference: Memory Optimizations<small>ML@Scale</small></a>
+      <a href="https://modal.com/gpu-glossary/perf/roofline-model">Roofline Model<small>Modal GPU Glossary</small></a>
+      <a href="https://modal.com/gpu-glossary/device-hardware/tensor-core">Tensor Core<small>Modal GPU Glossary</small></a>
+      <a href="https://modal.com/gpu-glossary/device-software/cuda-programming-model">CUDA Programming Model<small>Modal GPU Glossary</small></a>
+      <a href="https://github.com/TensorTonic/llm-optimization-handbook">LLM Optimization Handbook<small>TensorTonic</small></a>
+      <a href="https://github.com/RitOnchain/llm-inference-engineering">LLM Inference Engineering<small>RitOnchain</small></a>
+      <a href="https://fanout.sh/blog/llm-inference-engineer-roadmap">The LLM Inference Engineer Roadmap<small>Fanout</small></a>
+    </div>
+
+    <div class="banner">YAAD RAKHO: <span>Pehle Stage 1–4 master karo</span> (math + KV cache + quantization + serving).</div>
+    <footer>Progress is saved in this browser with localStorage. <a href="https://github.com/praveen7512/llm-inference-engineering-roadmap">GitHub repo</a></footer>
+  </main>
+
+  <script>
+    const KEY = "llm-inference-roadmap-progress";
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function save(state) {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+    function refresh() {
+      const done = boxes.filter((b) => b.checked).length;
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      document.getElementById("progressText").textContent = done + " / " + boxes.length + " done · " + pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      boxes.forEach((b) => b.closest("label").classList.toggle("done", b.checked));
+    }
+
+    const state = load();
+    boxes.forEach((b) => {
+      b.checked = Boolean(state[b.dataset.id]);
+      b.addEventListener("change", () => {
+        const next = load();
+        next[b.dataset.id] = b.checked;
+        save(next);
+        refresh();
+      });
+    });
+    refresh();
+
+    document.querySelectorAll(".tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".stage").forEach((stage) => {
+          stage.classList.toggle("hidden", filter !== "all" && stage.dataset.stage !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
